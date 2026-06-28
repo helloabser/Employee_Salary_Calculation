@@ -1,0 +1,54 @@
+{% extends 'base/base.html' %}
+
+
+{% block body %}
+
+<h1>Add Designation</h1>
+
+<form action="" method="post">
+    {% csrf_token %}
+    <div class="mb-3 mt-3">
+        <label class="form-label">Select Designation</label>
+        <select required name="designation" class="form-control">
+            <option disabled selected>Select Designation</option>            
+            {% for i in data %}
+            <option value="{{i.id}}">{{i.designation}}</option>                
+            {% endfor %}                
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Employee Name</label>
+        <input name="name" type="text" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Basic Salary</label>
+        <input name="basic_salary" type="number" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">HRA % (House Rent Allowance)</label>
+        <input name="hra" type="number" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">DA % (Dearness Allowance)</label>
+        <input name="da" type="number" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">TA % (Travel Allowance)</label>
+        <input name="ta" type="number" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Bonus</label>
+        <input name="bonus" type="number" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">OverTime (in hours)</label>
+        <input name="overtime" type="number" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <button class="btn btn-success" type="submit">Calculate</button>
+    </div>
+
+</form>
+    
+{% endblock body %}
+    
